@@ -111,7 +111,7 @@ in
     ioSchedulers.enable = lib.mkEnableOption "I/O scheduler udev rules: bfq for rotational disks, mq-deadline for SSD and eMMC, kyber for NVMe";
     audio.enable = lib.mkEnableOption "audio latency tuning: PCI latency timers, snd-hda-intel power saving off on AC, HPET/RTC and CPU DMA latency for the audio group, rtprio and nice limits, rtkit logging capped at info";
     storage.enable = lib.mkEnableOption "SATA link power at max_performance and hdparm for rotational disks";
-    thp.enable = lib.mkEnableOption "THP defrag at defer+madvise and the khugepaged shrinker threshold";
+    thp.enable = lib.mkEnableOption "THP defrag at defer+madvise";
     ntsync.enable = lib.mkEnableOption "the ntsync kernel module, which Wine and Proton use for NT synchronization";
     coredump.enable = lib.mkEnableOption "removal of core dumps older than three days";
     serviceManager.enable = lib.mkEnableOption "systemd's stop timeout and open-file limits for the system and user managers, and cgroup delegation to user managers";
@@ -279,7 +279,6 @@ in
       (lib.mkIf cfg.thp.enable {
         boot.kernel.sysfs.kernel.mm.transparent_hugepage = {
           defrag = upstreamDefault "defer+madvise";
-          khugepaged.max_ptes_none = upstreamDefault 409;
         };
       })
 

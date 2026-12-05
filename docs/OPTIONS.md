@@ -74,7 +74,7 @@ Type: `boolean`. Default: `false`.
 
 ### `cachyos.settings.thp.enable`
 
-Whether to enable THP defrag at defer+madvise and the khugepaged shrinker threshold.
+Whether to enable THP defrag at defer+madvise.
 
 Type: `boolean`. Default: `false`.
 

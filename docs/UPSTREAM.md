@@ -25,7 +25,6 @@ Every file of [CachyOS/CachyOS-Settings](https://github.com/CachyOS/CachyOS-Sett
 | `usr/lib/systemd/user/session.slice.d/10-ignore-session-slice.conf` | `oomd.enable` |
 | `usr/lib/systemd/zram-generator.conf` | `zram.enable` |
 | `usr/lib/tmpfiles.d/coredump.conf` | `coredump.enable` |
-| `usr/lib/tmpfiles.d/thp-shrinker.conf` | `thp.enable` |
 | `usr/lib/tmpfiles.d/thp.conf` | `thp.enable` |
 | `usr/lib/udev/audio-pm-ctl` | `audio.enable` |
 | `usr/lib/udev/rules.d/20-audio-pm.rules` | `audio.enable` |
