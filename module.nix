@@ -108,7 +108,7 @@ in
 
     sysctl.enable = lib.mkEnableOption "upstream's VM, kernel and network sysctls with dirty memory as ratios of RAM, writeback caps on slow disks, and swappiness 150 with zswap off once a zram device is up";
     zram.enable = lib.mkEnableOption "zram swap with upstream's values: zstd, up to 100% of RAM, priority 100";
-    ioSchedulers.enable = lib.mkEnableOption "I/O scheduler udev rules: bfq for rotational disks, mq-deadline for SSD and eMMC, kyber for NVMe";
+    ioSchedulers.enable = lib.mkEnableOption "I/O scheduler udev rules: bfq for rotational disks, mq-deadline for SSD and eMMC, none for NVMe";
     audio.enable = lib.mkEnableOption "audio latency tuning: PCI latency timers, snd-hda-intel power saving off on AC, HPET/RTC and CPU DMA latency for the audio group, rtprio and nice limits, rtkit logging capped at info";
     storage.enable = lib.mkEnableOption "SATA link power at max_performance and hdparm for rotational disks";
     thp.enable = lib.mkEnableOption "THP defrag at defer+madvise";
@@ -221,7 +221,7 @@ in
         services.udev.extraRules = ''
           ACTION=="add|change", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
           ACTION=="add|change", KERNEL=="sd[a-z]*|mmcblk[0-9]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
-          ACTION=="add|change", KERNEL=="nvme[0-9]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="kyber"
+          ACTION=="add|change", KERNEL=="nvme[0-9]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="none"
         '';
       })
 

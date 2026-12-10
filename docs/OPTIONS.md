@@ -26,7 +26,7 @@ Type: `boolean`. Default: `false`.
 
 ### `cachyos.settings.ioSchedulers.enable`
 
-Whether to enable I/O scheduler udev rules: bfq for rotational disks, mq-deadline for SSD and eMMC, kyber for NVMe.
+Whether to enable I/O scheduler udev rules: bfq for rotational disks, mq-deadline for SSD and eMMC, none for NVMe.
 
 Type: `boolean`. Default: `false`.
 
