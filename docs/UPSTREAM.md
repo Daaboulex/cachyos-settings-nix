@@ -55,14 +55,14 @@ Every file of [CachyOS/CachyOS-Settings](https://github.com/CachyOS/CachyOS-Sett
 | `README.md` | Upstream's own project page. |
 | `etc/debuginfod/cachyos.urls` | The server indexes CachyOS and Arch build ids. A binary built by Nix never matches, so every lookup would only wait for a 404. |
 | `usr/bin/cachyos-bugreport.sh` | A tool built around pacman and CachyOS's paste service. |
-| `usr/bin/dlss-swapper` | A launcher built around CachyOS's package layout. |
-| `usr/bin/dlss-swapper-dll` | A launcher built around CachyOS's package layout. |
-| `usr/bin/eac-setup` | Easy Anti-Cheat Linux v2 needs a boot signed by CachyOS's certificate and the linux-cachyos-eac kernel. A NixOS boot has neither. |
-| `usr/bin/eac-status` | Easy Anti-Cheat Linux v2 needs a boot signed by CachyOS's certificate and the linux-cachyos-eac kernel. A NixOS boot has neither. |
-| `usr/bin/game-performance` | A launcher built around CachyOS's package layout. |
-| `usr/bin/kerver` | A tool built around pacman. |
+| `usr/bin/dlss-swapper` | A launcher that runs one game with DLSS override variables set; a launcher, not a setting. |
+| `usr/bin/dlss-swapper-dll` | A launcher that runs one game with DLSS override variables set; a launcher, not a setting. |
+| `usr/bin/eac-setup` | An imperative installer: it installs the EAC kernel with pacman and writes the boot entry with efibootmgr, grub-install or a Limine config. On NixOS, nix-cachyos-kernel provides the CachyOS-signed EAC kernel and its boot. |
+| `usr/bin/eac-status` | Checks a pacman-installed EAC kernel at /boot/vmlinuz-linux-cachyos-eac against the CachyOS certificate under /usr/share. On NixOS, nix-cachyos-kernel provides the EAC kernel and its own check. |
+| `usr/bin/game-performance` | A launcher that runs one game under the performance power profile through powerprofilesctl or tlpctl and systemd-inhibit; a launcher, not a setting. |
+| `usr/bin/kerver` | A user tool that reports the running kernel, its configuration and the sched_ext scheduler from the boot log; not a setting. |
 | `usr/bin/paste-cachyos` | A client for CachyOS's paste service. |
-| `usr/bin/sbctl-batch-sign` | A tool built around pacman and sbctl. |
+| `usr/bin/sbctl-batch-sign` | A user tool that signs every unsigned file sbctl lists under /boot; not a setting. |
 | `usr/bin/topmem` | A user tool, not a setting. |
 | `usr/bin/zink-run` | A launcher, not a setting. |
 | `usr/lib/iw-set-regdomain` | Set the wireless regulatory domain declaratively instead. |

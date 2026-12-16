@@ -33,27 +33,27 @@
     },
     "usr/bin/dlss-swapper": {
       "decision": "not-ported",
-      "why": "A launcher built around CachyOS's package layout."
+      "why": "A launcher that runs one game with DLSS override variables set; a launcher, not a setting."
     },
     "usr/bin/dlss-swapper-dll": {
       "decision": "not-ported",
-      "why": "A launcher built around CachyOS's package layout."
+      "why": "A launcher that runs one game with DLSS override variables set; a launcher, not a setting."
     },
     "usr/bin/eac-setup": {
       "decision": "not-ported",
-      "why": "Easy Anti-Cheat Linux v2 needs a boot signed by CachyOS's certificate and the linux-cachyos-eac kernel. A NixOS boot has neither."
+      "why": "An imperative installer: it installs the EAC kernel with pacman and writes the boot entry with efibootmgr, grub-install or a Limine config. On NixOS, nix-cachyos-kernel provides the CachyOS-signed EAC kernel and its boot."
     },
     "usr/bin/eac-status": {
       "decision": "not-ported",
-      "why": "Easy Anti-Cheat Linux v2 needs a boot signed by CachyOS's certificate and the linux-cachyos-eac kernel. A NixOS boot has neither."
+      "why": "Checks a pacman-installed EAC kernel at /boot/vmlinuz-linux-cachyos-eac against the CachyOS certificate under /usr/share. On NixOS, nix-cachyos-kernel provides the EAC kernel and its own check."
     },
     "usr/bin/game-performance": {
       "decision": "not-ported",
-      "why": "A launcher built around CachyOS's package layout."
+      "why": "A launcher that runs one game under the performance power profile through powerprofilesctl or tlpctl and systemd-inhibit; a launcher, not a setting."
     },
     "usr/bin/kerver": {
       "decision": "not-ported",
-      "why": "A tool built around pacman."
+      "why": "A user tool that reports the running kernel, its configuration and the sched_ext scheduler from the boot log; not a setting."
     },
     "usr/bin/paste-cachyos": {
       "decision": "not-ported",
@@ -65,7 +65,7 @@
     },
     "usr/bin/sbctl-batch-sign": {
       "decision": "not-ported",
-      "why": "A tool built around pacman and sbctl."
+      "why": "A user tool that signs every unsigned file sbctl lists under /boot; not a setting."
     },
     "usr/bin/topmem": {
       "decision": "not-ported",
