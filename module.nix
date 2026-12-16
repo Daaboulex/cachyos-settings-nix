@@ -132,11 +132,14 @@ in
           "vm.page-cluster" = 0;
 
           "kernel.nmi_watchdog" = 0;
+          "kernel.unprivileged_userns_clone" = 1;
           "kernel.printk" = "3 3 3 3";
           "kernel.kptr_restrict" = 2;
           "kernel.sysrq" = 1;
 
           "net.core.netdev_max_backlog" = 4096;
+
+          "fs.file-max" = 2097152;
         };
 
         services.udev.extraRules = lib.mkMerge [
