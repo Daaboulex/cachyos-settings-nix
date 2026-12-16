@@ -148,8 +148,8 @@
       "area": "serviceManager.enable"
     },
     "usr/lib/systemd/timesyncd.conf.d/10-timesyncd.conf": {
-      "decision": "left-to-nixos",
-      "why": "NixOS runs timesyncd by default with its own pool. Upstream's fallback servers are Arch's vendor zone, which belongs to Arch."
+      "decision": "ported",
+      "area": "timesyncd.enable"
     },
     "usr/lib/systemd/user-generators/cachyos-oomd-generator": {
       "decision": "ported",

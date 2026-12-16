@@ -19,6 +19,7 @@ Every file of [CachyOS/CachyOS-Settings](https://github.com/CachyOS/CachyOS-Sett
 | `usr/lib/systemd/system/rtkit-daemon.service.d/override.conf` | `audio.enable` |
 | `usr/lib/systemd/system/system.slice.d/10-oomd-per-slice-defaults.conf` | `oomd.enable` |
 | `usr/lib/systemd/system/user@.service.d/delegate.conf` | `serviceManager.enable` |
+| `usr/lib/systemd/timesyncd.conf.d/10-timesyncd.conf` | `timesyncd.enable` |
 | `usr/lib/systemd/user-generators/cachyos-oomd-generator` | `oomd.enable` |
 | `usr/lib/systemd/user.conf.d/00-timeout.conf` | `serviceManager.enable` |
 | `usr/lib/systemd/user.conf.d/10-limits.conf` | `serviceManager.enable` |
@@ -43,7 +44,6 @@ Every file of [CachyOS/CachyOS-Settings](https://github.com/CachyOS/CachyOS-Sett
 |---|---|
 | `usr/lib/NetworkManager/conf.d/dns.conf` | NixOS points NetworkManager at systemd-resolved whenever services.resolved.enable is on. |
 | `usr/lib/modprobe.d/amdgpu.conf` | hardware.amdgpu.legacySupport.enable sets the same four parameters. |
-| `usr/lib/systemd/timesyncd.conf.d/10-timesyncd.conf` | NixOS runs timesyncd by default with its own pool. Upstream's fallback servers are Arch's vendor zone, which belongs to Arch. |
 
 ## Not ported
 

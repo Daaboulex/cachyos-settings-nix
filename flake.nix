@@ -52,6 +52,7 @@
             coredump.enable = true;
             serviceManager.enable = true;
             journal.enable = true;
+            timesyncd.enable = true;
             oomd.enable = true;
             watchdogBlacklist.enable = true;
             nvidia.enable = true;

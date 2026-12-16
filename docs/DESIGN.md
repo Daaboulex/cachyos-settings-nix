@@ -13,5 +13,6 @@ Every value is upstream's, landed through the NixOS option that owns the file. I
 - The watchdog blacklist is an area of its own; upstream always blacklists the drivers.
 - SATA link power: `powerManagement.scsiLinkPolicy` writes `max_performance` to every `scsi_host` without upstream's `link_power_management_supported=="1"` guard. NixOS refuses it next to `services.tlp`, so a TLP host sets `powerManagement.scsiLinkPolicy = null` (keeping the hdparm rule) or `storage.enable = false`.
 - The oomd generator is the upstream script with `coreutils` pinned from the store and without the comment line it writes into the drop-in.
+- timesyncd keeps upstream's server and first fallback and leaves out the further fallbacks, Arch's vendor pool, which only Arch may use.
 
 Which upstream file each area ports, and which files are left to NixOS or not ported, is in [UPSTREAM.md](UPSTREAM.md).

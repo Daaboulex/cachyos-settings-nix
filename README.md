@@ -42,8 +42,8 @@ cachyos.settings = {
 ```
 
 The areas are `sysctl`, `zram`, `ioSchedulers`, `audio`, `storage`, `thp`,
-`ntsync`, `coredump`, `serviceManager`, `journal`, `oomd`, `watchdogBlacklist`
-and `nvidia`. What each one sets is in [docs/OPTIONS.md](docs/OPTIONS.md).
+`ntsync`, `coredump`, `serviceManager`, `journal`, `timesyncd`, `oomd`,
+`watchdogBlacklist` and `nvidia`. What each one sets is in [docs/OPTIONS.md](docs/OPTIONS.md).
 
 ## Changing a value
 

@@ -78,6 +78,12 @@ Whether to enable THP defrag at defer+madvise.
 
 Type: `boolean`. Default: `false`.
 
+### `cachyos.settings.timesyncd.enable`
+
+Whether to enable upstream's time servers for systemd-timesyncd: Cloudflare, with Google as the fallback; upstream's further fallbacks are Arch's vendor pool, which only Arch may use, so they are left out.
+
+Type: `boolean`. Default: `false`.
+
 ### `cachyos.settings.watchdogBlacklist.enable`
 
 Whether to enable the blacklist of the iTCO, SP5100 and WDAT hardware watchdog drivers.

@@ -116,6 +116,7 @@ in
     coredump.enable = lib.mkEnableOption "removal of core dumps older than three days";
     serviceManager.enable = lib.mkEnableOption "systemd's stop timeout and open-file limits for the system and user managers, and cgroup delegation to user managers";
     journal.enable = lib.mkEnableOption "a 50M cap on the system journal";
+    timesyncd.enable = lib.mkEnableOption "upstream's time servers for systemd-timesyncd: Cloudflare, with Google as the fallback; upstream's further fallbacks are Arch's vendor pool, which only Arch may use, so they are left out";
     oomd.enable = lib.mkEnableOption "systemd-oomd slice policy: kill on swap for system.slice, kill on swap and at 80% memory pressure for every slice of a user manager that can see PID 1, session.slice left alone; it acts only while systemd-oomd runs";
     watchdogBlacklist.enable = lib.mkEnableOption "the blacklist of the iTCO, SP5100 and WDAT hardware watchdog drivers";
     nvidia.enable = lib.mkEnableOption "NVIDIA runtime power management on bind, and NVreg_InitializeSystemMemoryAllocations=0, which skips zeroing freshly allocated system memory for speed";
@@ -262,6 +263,11 @@ in
 
       (lib.mkIf cfg.journal.enable {
         services.journald.settings.Journal.SystemMaxUse = upstreamDefault "50M";
+      })
+
+      (lib.mkIf cfg.timesyncd.enable {
+        services.timesyncd.servers = upstreamDefault [ "time.cloudflare.com" ];
+        services.timesyncd.fallbackServers = upstreamDefault [ "time.google.com" ];
       })
 
       (lib.mkIf cfg.oomd.enable {
