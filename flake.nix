@@ -125,6 +125,75 @@
             config = everyArea;
           };
 
+          std.vm.areas = {
+            emulate = true;
+            nodes.machine = {
+              imports = [
+                ./module.nix
+                everyArea
+              ];
+              virtualisation = {
+                qemu.diskInterface = "scsi";
+                # why: the kernel keeps a writeback cap as a share of a tenth of memory, which must be more than the 256 MiB
+                memorySize = 4096;
+              };
+              users.users.alice = {
+                isNormalUser = true;
+                linger = true;
+              };
+            };
+            testScript =
+              { nodes, ... }:
+              ''
+                import json
+
+                SYSCTLS = json.loads(${builtins.toJSON (builtins.toJSON nodes.machine.boot.kernel.sysctl)})
+                ONLY_IN_CACHYOS_KERNELS = {"kernel.unprivileged_userns_clone"}
+
+
+                def holds(path, wanted):
+                    found = " ".join(machine.succeed(f"cat {path}").split())
+                    assert found == wanted, f"{path} holds {found}, not {wanted}"
+
+
+                machine.wait_for_unit("multi-user.target")
+
+                with subtest("no unit fails with every area on"):
+                    state = machine.execute("systemctl is-system-running --wait")[1].strip()
+                    assert state == "running", machine.succeed("systemctl --failed")
+
+                with subtest("the kernel holds every declared sysctl"):
+                    absent = set()
+                    for name, declared in SYSCTLS.items():
+                        path = "/proc/sys/" + name.replace(".", "/")
+                        if machine.execute(f"test -e {path}")[0] != 0:
+                            absent.add(name)
+                        elif declared is not None and name != "vm.swappiness":
+                            holds(path, str(int(declared) if isinstance(declared, bool) else declared))
+                    assert absent == ONLY_IN_CACHYOS_KERNELS, absent
+
+                with subtest("swap is on zram, zswap is off and swappiness is the one for zram"):
+                    machine.succeed("swapon --show=NAME --noheadings | grep -x /dev/zram0")
+                    holds("/sys/module/zswap/parameters/enabled", "N")
+                    holds("/proc/sys/vm/swappiness", "150")
+
+                with subtest("a rotational disk gets bfq and a cap on its writeback"):
+                    holds("/sys/block/sda/queue/scheduler", "none mq-deadline kyber [bfq]")
+                    holds("/sys/block/sda/bdi/strict_limit", "1")
+                    cap = int(machine.succeed("cat /sys/block/sda/bdi/max_bytes"))
+                    assert 0.95 * 268435456 < cap <= 268435456, cap
+
+                with subtest("huge pages and ntsync"):
+                    holds("/sys/kernel/mm/transparent_hugepage/defrag", "always defer [defer+madvise] madvise never")
+                    machine.succeed("test -c /dev/ntsync")
+
+                with subtest("systemd-oomd watches the system's and the user's programs"):
+                    machine.wait_for_unit("default.target", "alice")
+                    for watched in ("system.slice", "user.slice/user-1000.slice/user@1000.service/app.slice"):
+                        machine.wait_until_succeeds(f"oomctl | grep 'Path: /{watched}'", timeout=60)
+              '';
+          };
+
           apps.write-upstream-page = {
             type = "app";
             program = lib.getExe (

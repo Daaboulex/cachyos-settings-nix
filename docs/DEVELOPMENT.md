@@ -11,6 +11,7 @@ nix flake check --no-eval-cache
 `nix develop` enters the dev shell and installs the pre-commit hooks. `nix flake check --no-eval-cache` is the gate. It builds every check of the flake:
 
 - `module-eval` instantiates a full NixOS system with every area on, so evaluation and assertion errors of the full system surface. It activates nothing.
+- `vm-areas` boots a virtual machine with every area on and reads what the kernel and systemd hold: no failed unit, every declared sysctl, swap on zram, the scheduler and the writeback cap of a rotational disk, huge pages, ntsync, and the slices systemd-oomd watches. By name: `nix build -L .#vm.areas`. The audio, SATA and NVIDIA rules need that hardware and are not covered.
 - `oomd-user-dropins` runs the oomd generator and reads the drop-in it writes.
 - `upstream-page-current` refuses a [UPSTREAM.md](UPSTREAM.md) that differs from the ledger, and a ported file that names no option of the module.
 
