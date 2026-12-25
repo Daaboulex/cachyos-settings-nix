@@ -134,7 +134,7 @@
               ];
               virtualisation = {
                 qemu.diskInterface = "scsi";
-                # why: the kernel keeps a writeback cap as a share of a tenth of memory, which must be more than the 256 MiB
+                # why: the kernel keeps a writeback cap as a share of a tenth of the available memory, which must be more than the 256 MiB
                 memorySize = 4096;
               };
               users.users.alice = {
@@ -181,7 +181,8 @@
                     holds("/sys/block/sda/queue/scheduler", "none mq-deadline kyber [bfq]")
                     holds("/sys/block/sda/bdi/strict_limit", "1")
                     cap = int(machine.succeed("cat /sys/block/sda/bdi/max_bytes"))
-                    assert 0.95 * 268435456 < cap <= 268435456, cap
+                    # why: the share stays while the available memory moves, so the bytes read back do too
+                    assert abs(cap - 268435456) < 0.1 * 268435456, cap
 
                 with subtest("huge pages and ntsync"):
                     holds("/sys/kernel/mm/transparent_hugepage/defrag", "always defer [defer+madvise] madvise never")
