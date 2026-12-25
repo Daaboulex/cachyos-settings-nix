@@ -50,7 +50,7 @@ Type: `boolean`. Default: `false`.
 
 ### `cachyos.settings.oomd.enable`
 
-Whether to enable systemd-oomd slice policy: kill on swap for system.slice, kill on swap and at 80% memory pressure for every slice of a user manager that can see PID 1, session.slice left alone; it acts only while systemd-oomd runs.
+Whether to enable systemd-oomd slice policy: kill on swap and at 80% memory pressure for system.slice and for every slice of a user manager that can see PID 1, session.slice left alone; it acts only while systemd-oomd runs.
 
 Type: `boolean`. Default: `false`.
 
@@ -68,7 +68,7 @@ Type: `boolean`. Default: `false`.
 
 ### `cachyos.settings.sysctl.enable`
 
-Whether to enable upstream's VM, kernel and network sysctls with dirty memory as ratios of RAM, writeback caps on slow disks, and swappiness 150 with zswap off once a zram device is up.
+Whether to enable upstream's VM, kernel and network sysctls with dirty memory as ratios of RAM, writeback caps on slow disks, and swappiness 150 with zswap off once a zram device is up; of these, kernel.unprivileged_userns_clone exists only on a kernel patched to have it, as CachyOS's is, and not on mainline.
 
 Type: `boolean`. Default: `false`.
 

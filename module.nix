@@ -106,7 +106,7 @@ in
   options.cachyos.settings = {
     enable = lib.mkEnableOption "the CachyOS settings areas switched on below; on its own it changes nothing";
 
-    sysctl.enable = lib.mkEnableOption "upstream's VM, kernel and network sysctls with dirty memory as ratios of RAM, writeback caps on slow disks, and swappiness 150 with zswap off once a zram device is up";
+    sysctl.enable = lib.mkEnableOption "upstream's VM, kernel and network sysctls with dirty memory as ratios of RAM, writeback caps on slow disks, and swappiness 150 with zswap off once a zram device is up; of these, kernel.unprivileged_userns_clone exists only on a kernel patched to have it, as CachyOS's is, and not on mainline";
     zram.enable = lib.mkEnableOption "zram swap with upstream's values: zstd, up to 100% of RAM, priority 100";
     ioSchedulers.enable = lib.mkEnableOption "I/O scheduler udev rules: bfq for rotational disks, mq-deadline for SSD and eMMC, none for NVMe";
     audio.enable = lib.mkEnableOption "audio latency tuning: PCI latency timers, snd-hda-intel power saving off on AC, HPET/RTC and CPU DMA latency for the audio group, rtprio and nice limits, rtkit logging capped at info";
@@ -117,7 +117,7 @@ in
     serviceManager.enable = lib.mkEnableOption "systemd's stop timeout and open-file limits for the system and user managers, and cgroup delegation to user managers";
     journal.enable = lib.mkEnableOption "a 50M cap on the system journal";
     timesyncd.enable = lib.mkEnableOption "upstream's time servers for systemd-timesyncd: Cloudflare, with Google as the fallback; upstream's further fallbacks are Arch's vendor pool, which only Arch may use, so they are left out";
-    oomd.enable = lib.mkEnableOption "systemd-oomd slice policy: kill on swap for system.slice, kill on swap and at 80% memory pressure for every slice of a user manager that can see PID 1, session.slice left alone; it acts only while systemd-oomd runs";
+    oomd.enable = lib.mkEnableOption "systemd-oomd slice policy: kill on swap and at 80% memory pressure for system.slice and for every slice of a user manager that can see PID 1, session.slice left alone; it acts only while systemd-oomd runs";
     watchdogBlacklist.enable = lib.mkEnableOption "the blacklist of the iTCO, SP5100 and WDAT hardware watchdog drivers";
     nvidia.enable = lib.mkEnableOption "NVIDIA runtime power management on bind, and NVreg_InitializeSystemMemoryAllocations=0, which skips zeroing freshly allocated system memory for speed";
   };
