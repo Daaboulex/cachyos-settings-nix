@@ -1,7 +1,7 @@
 {
   "repo": "CachyOS/CachyOS-Settings",
-  "commit": "323f895",
-  "date": "2026-12-19",
+  "commit": "578bc74",
+  "date": "2026-12-27",
   "files": {
     "CODE_OF_CONDUCT.md": {
       "decision": "not-ported",
@@ -116,6 +116,10 @@
       "area": "serviceManager.enable"
     },
     "usr/lib/systemd/system.conf.d/10-limits.conf": {
+      "decision": "ported",
+      "area": "serviceManager.enable"
+    },
+    "usr/lib/systemd/system.conf.d/20-mount-ratelimit.conf": {
       "decision": "ported",
       "area": "serviceManager.enable"
     },

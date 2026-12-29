@@ -56,7 +56,7 @@ Type: `boolean`. Default: `false`.
 
 ### `cachyos.settings.serviceManager.enable`
 
-Whether to enable systemd's stop timeout and open-file limits for the system and user managers, and cgroup delegation to user managers.
+Whether to enable systemd's stop timeout and open-file limits for the system and user managers, fifty mount events at a time for the system manager, and cgroup delegation to user managers.
 
 Type: `boolean`. Default: `false`.
 
@@ -74,7 +74,7 @@ Type: `boolean`. Default: `false`.
 
 ### `cachyos.settings.thp.enable`
 
-Whether to enable THP defrag at defer+madvise.
+Whether to enable THP defrag at madvise.
 
 Type: `boolean`. Default: `false`.
 

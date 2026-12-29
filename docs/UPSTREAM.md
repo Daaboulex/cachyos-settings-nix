@@ -15,6 +15,7 @@ Every file of [CachyOS/CachyOS-Settings](https://github.com/CachyOS/CachyOS-Sett
 | `usr/lib/systemd/journald.conf.d/00-journal-size.conf` | `journal.enable` |
 | `usr/lib/systemd/system.conf.d/00-timeout.conf` | `serviceManager.enable` |
 | `usr/lib/systemd/system.conf.d/10-limits.conf` | `serviceManager.enable` |
+| `usr/lib/systemd/system.conf.d/20-mount-ratelimit.conf` | `serviceManager.enable` |
 | `usr/lib/systemd/system/pci-latency.service` | `audio.enable` |
 | `usr/lib/systemd/system/rtkit-daemon.service.d/override.conf` | `audio.enable` |
 | `usr/lib/systemd/system/system.slice.d/10-oomd-per-slice-defaults.conf` | `oomd.enable` |

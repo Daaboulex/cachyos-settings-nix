@@ -185,13 +185,18 @@
                     assert abs(cap - 268435456) < 0.1 * 268435456, cap
 
                 with subtest("huge pages and ntsync"):
-                    holds("/sys/kernel/mm/transparent_hugepage/defrag", "always defer [defer+madvise] madvise never")
+                    holds("/sys/kernel/mm/transparent_hugepage/defrag", "always defer defer+madvise [madvise] never")
                     machine.succeed("test -c /dev/ntsync")
 
                 with subtest("systemd-oomd watches the system's and the user's programs"):
                     machine.wait_for_unit("default.target", "alice")
                     for watched in ("system.slice", "user.slice/user-1000.slice/user@1000.service/app.slice"):
                         machine.wait_until_succeeds(f"oomctl | grep 'Path: /{watched}'", timeout=60)
+
+                with subtest("the system manager takes fifty mount events at a time"):
+                    # why: /proc/1/environ shows what systemd set for itself only once it has executed itself again
+                    machine.succeed("systemctl daemon-reexec")
+                    machine.succeed("grep -zqx SYSTEMD_DEFAULT_MOUNT_RATE_LIMIT_BURST=50 /proc/1/environ")
               '';
           };
 

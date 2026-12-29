@@ -111,10 +111,10 @@ in
     ioSchedulers.enable = lib.mkEnableOption "I/O scheduler udev rules: bfq for rotational disks, mq-deadline for SSD and eMMC, none for NVMe";
     audio.enable = lib.mkEnableOption "audio latency tuning: PCI latency timers, snd-hda-intel power saving off on AC, HPET/RTC and CPU DMA latency for the audio group, rtprio and nice limits, rtkit logging capped at info";
     storage.enable = lib.mkEnableOption "SATA link power at max_performance and hdparm for rotational disks";
-    thp.enable = lib.mkEnableOption "THP defrag at defer+madvise";
+    thp.enable = lib.mkEnableOption "THP defrag at madvise";
     ntsync.enable = lib.mkEnableOption "the ntsync kernel module, which Wine and Proton use for NT synchronization";
     coredump.enable = lib.mkEnableOption "removal of core dumps older than three days";
-    serviceManager.enable = lib.mkEnableOption "systemd's stop timeout and open-file limits for the system and user managers, and cgroup delegation to user managers";
+    serviceManager.enable = lib.mkEnableOption "systemd's stop timeout and open-file limits for the system and user managers, fifty mount events at a time for the system manager, and cgroup delegation to user managers";
     journal.enable = lib.mkEnableOption "a 50M cap on the system journal";
     timesyncd.enable = lib.mkEnableOption "upstream's time servers for systemd-timesyncd: Cloudflare, with Google as the fallback; upstream's further fallbacks are Arch's vendor pool, which only Arch may use, so they are left out";
     oomd.enable = lib.mkEnableOption "systemd-oomd slice policy: kill on swap and at 80% memory pressure for system.slice and for every slice of a user manager that can see PID 1, session.slice left alone; it acts only while systemd-oomd runs";
@@ -250,6 +250,8 @@ in
           DefaultLimitNOFILE = "2048:2097152";
         };
 
+        systemd.managerEnvironment.SYSTEMD_DEFAULT_MOUNT_RATE_LIMIT_BURST = upstreamDefault "50";
+
         systemd.user.settings.Manager = lib.mapAttrs (_: upstreamDefault) {
           DefaultTimeoutStopSec = "10s";
           DefaultLimitNOFILE = "1024:1048576";
@@ -287,7 +289,7 @@ in
 
       (lib.mkIf cfg.thp.enable {
         boot.kernel.sysfs.kernel.mm.transparent_hugepage = {
-          defrag = upstreamDefault "defer+madvise";
+          defrag = upstreamDefault "madvise";
         };
       })
 
