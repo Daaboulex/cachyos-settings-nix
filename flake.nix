@@ -146,6 +146,7 @@
               { nodes, ... }:
               ''
                 import json
+                from datetime import timedelta
 
                 SYSCTLS = json.loads(${builtins.toJSON (builtins.toJSON nodes.machine.boot.kernel.sysctl)})
                 ONLY_IN_CACHYOS_KERNELS = {"kernel.unprivileged_userns_clone"}
@@ -191,7 +192,7 @@
                 with subtest("systemd-oomd watches the system's and the user's programs"):
                     machine.wait_for_unit("default.target", "alice")
                     for watched in ("system.slice", "user.slice/user-1000.slice/user@1000.service/app.slice"):
-                        machine.wait_until_succeeds(f"oomctl | grep 'Path: /{watched}'", timeout=60)
+                        machine.wait_until_succeeds(f"oomctl | grep 'Path: /{watched}'", timeout=timedelta(minutes=1))
 
                 with subtest("the system manager takes fifty mount events at a time"):
                     # why: /proc/1/environ shows what systemd set for itself only once it has executed itself again
