@@ -187,6 +187,7 @@
 
                 with subtest("huge pages and ntsync"):
                     holds("/sys/kernel/mm/transparent_hugepage/defrag", "always defer defer+madvise [madvise] never")
+                    holds("/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none", "409")
                     machine.succeed("test -c /dev/ntsync")
 
                 with subtest("systemd-oomd watches the system's and the user's programs"):

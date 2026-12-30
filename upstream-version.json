@@ -1,7 +1,7 @@
 {
   "repo": "CachyOS/CachyOS-Settings",
-  "commit": "578bc74",
-  "date": "2026-12-27",
+  "commit": "df44b52",
+  "date": "2026-12-30",
   "files": {
     "CODE_OF_CONDUCT.md": {
       "decision": "not-ported",
@@ -178,6 +178,10 @@
     "usr/lib/tmpfiles.d/coredump.conf": {
       "decision": "ported",
       "area": "coredump.enable"
+    },
+    "usr/lib/tmpfiles.d/thp-shrinker.conf": {
+      "decision": "ported",
+      "area": "thp.enable"
     },
     "usr/lib/tmpfiles.d/thp.conf": {
       "decision": "ported",
